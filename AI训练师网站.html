@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>上海人工智能训练师考证培训中心 | 未来职业</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Orbitron:wght@400;600;800&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans SC"', 'sans-serif'],
+                        tech: ['"Orbitron"', 'sans-serif'], // 标题字体
+                        data: ['"Rajdhani"', 'sans-serif'], // 数字字体
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#030712', // 深黑底色
+                            card: '#0f172a',
+                            border: '#1e293b',
+                            cyan: '#00f0ff', // 赛博青
+                            purple: '#bd00ff', // 霓虹紫
+                            blue: '#2d5af5',
+                            dim: 'rgba(255,255,255,0.05)'
+                        }
+                    },
+                    backgroundImage: {
+                        'cyber-grid': "linear-gradient(0deg, transparent 24%, rgba(0, 240, 255, .03) 25%, rgba(0, 240, 255, .03) 26%, transparent 27%, transparent 74%, rgba(0, 240, 255, .03) 75%, rgba(0, 240, 255, .03) 76%, transparent 77%, transparent), linear-gradient(90deg, transparent 24%, rgba(0, 240, 255, .03) 25%, rgba(0, 240, 255, .03) 26%, transparent 27%, transparent 74%, rgba(0, 240, 255, .03) 75%, rgba(0, 240, 255, .03) 76%, transparent 77%, transparent)",
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        glow: {
+                            'from': { boxShadow: '0 0 10px -10px #00f0ff' },
+                            'to': { boxShadow: '0 0 20px 5px rgba(0, 240, 255, 0.3)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 核心样式覆盖 */
+        body {
+            background-color: #030712;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* 科技感切角边框 */
+        .clip-tech {
+            clip-path: polygon(
+                20px 0, 100% 0, 
+                100% calc(100% - 20px), calc(100% - 20px) 100%, 
+                0 100%, 0 20px
+            );
+        }
+        
+        .clip-tech-sm {
+            clip-path: polygon(
+                10px 0, 100% 0, 
+                100% calc(100% - 10px), calc(100% - 10px) 100%, 
+                0 100%, 0 10px
+            );
+        }
+
+        /* 霓虹文字 */
+        .neon-text {
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5), 0 0 20px rgba(0, 240, 255, 0.3);
+        }
+        .neon-purple {
+            text-shadow: 0 0 10px rgba(189, 0, 255, 0.5);
+        }
+
+        /* 玻璃态卡片（暗色版） */
+        .cyber-glass {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 渐变边框容器 */
+        .gradient-border {
+            position: relative;
+            background: #0f172a;
+            z-index: 1;
+        }
+        .gradient-border::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            z-index: -1;
+            background: linear-gradient(45deg, #00f0ff, transparent, #bd00ff);
+            opacity: 0.5;
+            transition: opacity 0.3s;
+            border-radius: inherit;
+        }
+        .gradient-border:hover::before {
+            opacity: 1;
+        }
+
+        /* 装饰性网格背景 */
+        .grid-bg {
+            background-size: 50px 50px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+        }
+
+        /* 隐藏滚动条 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        
+        /* 输入框聚焦动效 */
+        .input-cyber:focus {
+            border-color: #00f0ff;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- 装饰背景 -->
+    <div class="fixed inset-0 z-[-1] pointer-events-none">
+        <div class="absolute top-0 w-full h-[500px] bg-gradient-to-b from-cyber-blue/10 to-transparent"></div>
+        <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-cyber-purple/10 rounded-full blur-[120px] animate-pulse-slow"></div>
+        <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-cyber-cyan/10 rounded-full blur-[100px]"></div>
+        <div class="absolute inset-0 bg-cyber-grid bg-[length:40px_40px]"></div>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav class="fixed w-full z-50 top-0 border-b border-white/5 bg-cyber-bg/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center group cursor-pointer">
+                    <div class="relative w-10 h-10 mr-3 flex items-center justify-center">
+                        <div class="absolute inset-0 bg-cyber-cyan/20 rounded rotate-45 group-hover:rotate-90 transition-transform duration-500"></div>
+                        <i class="fa-solid fa-brain text-cyber-cyan text-2xl relative z-10"></i>
+                    </div>
+                    <div>
+                        <span class="font-tech text-2xl font-bold text-white tracking-wider block leading-none">SH<span class="text-cyber-cyan">AI</span></span>
+                        <span class="text-[10px] text-slate-400 uppercase tracking-[0.2em]">Training Center</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-1">
+                    <a href="#levels" class="px-4 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 clip-tech-sm transition-all">等级体系</a>
+                    <a href="#qualification" class="px-4 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 clip-tech-sm transition-all">资格自测</a>
+                    <a href="#training" class="px-4 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 clip-tech-sm transition-all">课程方案</a>
+                    <a href="#exams" class="px-4 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 clip-tech-sm transition-all">真题库</a>
+                    
+                    <a href="#contact" class="ml-4 relative group px-6 py-2 font-bold text-sm overflow-hidden clip-tech-sm bg-cyber-cyan text-cyber-bg transition-all hover:bg-white">
+                        <span class="relative z-10">立即报名</span>
+                        <div class="absolute inset-0 bg-white/20 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- 动态圆环背景 -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border border-white/5 rounded-full animate-[spin_20s_linear_infinite]"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-white/10 rounded-full border-dashed animate-[spin_15s_linear_infinite_reverse]"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 text-center">
+            <div class="inline-flex items-center px-3 py-1 mb-8 border border-cyber-cyan/30 bg-cyber-cyan/5 rounded-full backdrop-blur-sm animate-fade-in">
+                <span class="w-2 h-2 bg-cyber-cyan rounded-full animate-ping mr-2"></span>
+                <span class="text-cyber-cyan text-xs font-bold tracking-widest uppercase font-tech">SYSTEM ONLINE · SHANGHAI 2025</span>
+            </div>
+            
+            <h1 class="text-6xl md:text-8xl font-bold text-white mb-6 leading-tight font-tech">
+                BECOME AN <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-cyan via-white to-cyber-purple neon-text">AI TRAINER</span>
+            </h1>
+            
+            <p class="text-xl text-slate-400 mb-12 max-w-2xl mx-auto font-light leading-relaxed">
+                <span class="text-cyber-cyan">[ 人工智能训练师 ]</span> 上海市紧缺急需高技能人才<br>
+                掌握数据核心逻辑，定义智能未来，获取官方技能认证与高额补贴。
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                <a href="#qualification" class="group relative px-8 py-4 bg-transparent overflow-hidden clip-tech border border-cyber-cyan text-cyber-cyan hover:text-cyber-bg hover:bg-cyber-cyan transition-all duration-300">
+                    <span class="relative z-10 font-bold text-lg flex items-center">
+                        <i class="fa-solid fa-crosshairs mr-2"></i> 资格自测 SYSTEM
+                    </span>
+                </a>
+                <a href="#training" class="group flex items-center text-slate-300 hover:text-white transition-colors">
+                    <span class="border-b border-slate-500 group-hover:border-white pb-1">查看课程方案</span>
+                    <i class="fa-solid fa-chevron-right ml-2 text-xs group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+
+            <!-- 数据仪表盘 -->
+            <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-4 border-t border-white/10 pt-10">
+                <div class="p-4 border-r border-white/5 last:border-0">
+                    <div class="font-data text-4xl font-bold text-white mb-1">5000<span class="text-cyber-cyan text-xl">+</span></div>
+                    <div class="text-xs text-slate-500 uppercase tracking-widest">Issued Certs</div>
+                </div>
+                <div class="p-4 border-r border-white/5 last:border-0">
+                    <div class="font-data text-4xl font-bold text-white mb-1">¥3500</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-widest">Max Subsidy</div>
+                </div>
+                <div class="p-4 border-r border-white/5 last:border-0">
+                    <div class="font-data text-4xl font-bold text-white mb-1">98<span class="text-cyber-purple text-xl">%</span></div>
+                    <div class="text-xs text-slate-500 uppercase tracking-widest">Pass Rate</div>
+                </div>
+                <div class="p-4">
+                    <div class="font-data text-4xl font-bold text-white mb-1">TOP<span class="text-cyber-cyan text-xl">1</span></div>
+                    <div class="text-xs text-slate-500 uppercase tracking-widest">Rank in SH</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 职业等级体系 (Holographic Cards) -->
+    <section id="levels" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 border-b border-white/10 pb-4">
+                <div>
+                    <h2 class="font-tech text-4xl text-white mb-2">LEVEL SYSTEM</h2>
+                    <p class="text-slate-400">职业技能等级晋升架构</p>
+                </div>
+                <div class="text-cyber-cyan font-data text-xl hidden md:block">/// 001_MODULE</div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- L5 Card -->
+                <div class="group relative h-[400px] transition-all hover:-translate-y-2">
+                    <div class="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent clip-tech border border-white/10 group-hover:border-cyber-cyan/50 transition-colors"></div>
+                    <div class="relative h-full p-8 flex flex-col">
+                        <div class="flex justify-between items-start mb-8">
+                            <div class="text-5xl font-data text-white/20 group-hover:text-cyber-cyan transition-colors">05</div>
+                            <i class="fa-solid fa-seedling text-2xl text-slate-500 group-hover:text-cyber-cyan"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">初级工 <span class="text-sm font-normal text-slate-500">Junior</span></h3>
+                        <div class="w-12 h-1 bg-cyber-cyan mb-6"></div>
+                        <ul class="space-y-3 text-slate-400 text-sm flex-grow">
+                            <li><i class="fa-solid fa-check text-cyber-cyan/50 mr-2"></i> 原始数据清洗</li>
+                            <li><i class="fa-solid fa-check text-cyber-cyan/50 mr-2"></i> 2D/3D 基础标注</li>
+                            <li><i class="fa-solid fa-check text-cyber-cyan/50 mr-2"></i> 任务流程执行</li>
+                        </ul>
+                        <div class="pt-6 border-t border-white/10 text-xs text-slate-500 font-tech">ENTRY LEVEL</div>
+                    </div>
+                </div>
+
+                <!-- L4 Card (Active) -->
+                <div class="group relative h-[400px] transform md:-translate-y-4">
+                    <div class="absolute -inset-0.5 bg-gradient-to-r from-cyber-cyan to-cyber-blue opacity-30 blur opacity-70 transition duration-1000 group-hover:opacity-100"></div>
+                    <div class="absolute inset-0 bg-[#0b1121] clip-tech border border-cyber-cyan/30"></div>
+                    <div class="relative h-full p-8 flex flex-col">
+                        <div class="absolute top-0 right-0 px-4 py-1 bg-cyber-cyan text-black font-bold text-xs clip-tech-sm">POPULAR</div>
+                        <div class="flex justify-between items-start mb-8">
+                            <div class="text-5xl font-data text-cyber-cyan neon-text">04</div>
+                            <i class="fa-solid fa-layer-group text-2xl text-cyber-cyan"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">中级工 <span class="text-sm font-normal text-slate-500">Intermediate</span></h3>
+                        <div class="w-12 h-1 bg-gradient-to-r from-cyber-cyan to-cyber-blue mb-6"></div>
+                        <ul class="space-y-3 text-slate-300 text-sm flex-grow">
+                            <li><i class="fa-solid fa-check text-cyber-cyan mr-2"></i> 复杂场景质检</li>
+                            <li><i class="fa-solid fa-check text-cyber-cyan mr-2"></i> 智能系统运维</li>
+                            <li><i class="fa-solid fa-check text-cyber-cyan mr-2"></i> 异常数据回流</li>
+                        </ul>
+                        <div class="pt-6 border-t border-white/10 text-xs text-cyber-cyan font-tech flex justify-between">
+                            <span>CORE LEVEL</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- L3 Card -->
+                <div class="group relative h-[400px] transition-all hover:-translate-y-2">
+                    <div class="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent clip-tech border border-white/10 group-hover:border-cyber-purple/50 transition-colors"></div>
+                    <div class="relative h-full p-8 flex flex-col">
+                        <div class="flex justify-between items-start mb-8">
+                            <div class="text-5xl font-data text-white/20 group-hover:text-cyber-purple transition-colors">03</div>
+                            <i class="fa-solid fa-chess-queen text-2xl text-slate-500 group-hover:text-cyber-purple"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">高级工 <span class="text-sm font-normal text-slate-500">Advanced</span></h3>
+                        <div class="w-12 h-1 bg-cyber-purple mb-6"></div>
+                        <ul class="space-y-3 text-slate-400 text-sm flex-grow">
+                            <li><i class="fa-solid fa-check text-cyber-purple/50 mr-2"></i> 算法参数调优</li>
+                            <li><i class="fa-solid fa-check text-cyber-purple/50 mr-2"></i> 业务逻辑设计</li>
+                            <li><i class="fa-solid fa-check text-cyber-purple/50 mr-2"></i> 数据集规划</li>
+                        </ul>
+                        <div class="pt-6 border-t border-white/10 text-xs text-slate-500 font-tech">EXPERT LEVEL</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 资格自测 (Interface Style) -->
+    <section id="qualification" class="py-24 bg-white/5 border-y border-white/5 relative overflow-hidden">
+        <div class="absolute top-0 right-0 p-4 opacity-20">
+            <i class="fa-solid fa-fingerprint text-9xl text-white"></i>
+        </div>
+        
+        <div class="max-w-4xl mx-auto px-4 relative z-10">
+            <div class="text-center mb-12">
+                <h2 class="font-tech text-3xl text-white mb-2">ELIGIBILITY CHECK</h2>
+                <p class="text-cyber-cyan">智能报考资格匹配系统</p>
+            </div>
+
+            <div class="bg-[#0b1121] border border-cyber-border p-8 md:p-12 clip-tech relative">
+                <!-- 装饰角标 -->
+                <div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-cyber-cyan"></div>
+                <div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-cyber-cyan"></div>
+                <div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-cyber-cyan"></div>
+                <div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-cyber-cyan"></div>
+
+                <form id="qualForm" class="space-y-8">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="space-y-2">
+                            <label class="text-xs font-tech text-cyber-cyan uppercase tracking-wider">Education // 学历</label>
+                            <select id="education" class="w-full bg-[#030712] border border-white/10 text-white p-3 focus:border-cyber-cyan focus:outline-none transition-colors input-cyber rounded-none">
+                                <option value="none">初中及以下</option>
+                                <option value="hs">高中/中专/技校</option>
+                                <option value="college_related">大专/高职 (相关专业)</option>
+                                <option value="college_other">大专/高职 (非相关)</option>
+                                <option value="bachelor">本科及以上</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-tech text-cyber-cyan uppercase tracking-wider">Experience // 年限</label>
+                            <select id="experience" class="w-full bg-[#030712] border border-white/10 text-white p-3 focus:border-cyber-cyan focus:outline-none transition-colors input-cyber rounded-none">
+                                <option value="0">无经验/在校生</option>
+                                <option value="1">1-2年</option>
+                                <option value="3">3-4年</option>
+                                <option value="5">5年及以上</option>
+                                <option value="10">10年及以上</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-tech text-cyber-cyan uppercase tracking-wider">Certificate // 现有证书</label>
+                            <select id="hasCert" class="w-full bg-[#030712] border border-white/10 text-white p-3 focus:border-cyber-cyan focus:outline-none transition-colors input-cyber rounded-none">
+                                <option value="no">无</option>
+                                <option value="L5">五级/初级工</option>
+                                <option value="L4">四级/中级工</option>
+                                <option value="L3">三级/高级工</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                             <label class="text-xs font-tech text-cyber-cyan uppercase tracking-wider">Age // 年龄</label>
+                             <input type="number" id="age" class="w-full bg-[#030712] border border-white/10 text-white p-3 focus:border-cyber-cyan focus:outline-none transition-colors input-cyber rounded-none" placeholder="AGE">
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="checkQualification()" class="w-full py-4 bg-cyber-cyan/10 border border-cyber-cyan text-cyber-cyan font-bold hover:bg-cyber-cyan hover:text-black transition-all duration-300 clip-tech uppercase tracking-widest group">
+                        <span class="group-hover:animate-pulse">Run Diagnostics // 开始检测</span>
+                    </button>
+                </form>
+
+                <!-- 结果面板 -->
+                <div id="resultArea" class="hidden mt-8 p-6 border-l-4 border-cyber-cyan bg-cyber-cyan/5 animate-fade-in">
+                    <h3 class="text-white font-bold mb-2 font-tech text-lg">ANALYSIS COMPLETE</h3>
+                    <p id="resultText" class="text-slate-300 mb-4 font-light"></p>
+                    <a href="#contact" class="inline-flex items-center text-cyber-cyan hover:text-white transition-colors text-sm">
+                        <i class="fa-solid fa-file-contract mr-2"></i> 获取详细申报材料清单
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 课程费用 (Data Grid) -->
+    <section id="training" class="py-24">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 border-b border-white/10 pb-4">
+                <div>
+                    <h2 class="font-tech text-4xl text-white mb-2">TRAINING PLANS</h2>
+                    <p class="text-slate-400">课程体系与费用</p>
+                </div>
+                <div class="text-cyber-purple font-data text-xl hidden md:block">/// 002_MODULE</div>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-6">
+                <!-- L5 -->
+                <div class="gradient-border p-[1px] clip-tech-sm">
+                    <div class="bg-cyber-card h-full p-8 clip-tech-sm relative">
+                        <div class="text-slate-500 font-tech text-sm mb-4">PLAN_BASIC // 初级</div>
+                        <div class="flex items-baseline mb-6">
+                            <span class="text-cyber-cyan text-4xl font-data font-bold">¥2,580</span>
+                        </div>
+                        <ul class="space-y-4 text-slate-400 text-sm mb-8 border-t border-white/5 pt-6">
+                            <li class="flex justify-between"><span>课时</span> <span class="text-white">40 HRS</span></li>
+                            <li class="flex justify-between"><span>模拟账号</span> <span class="text-white">包含</span></li>
+                            <li class="flex justify-between"><span>内容</span> <span class="text-white">基础标注/清洗</span></li>
+                        </ul>
+                        <a href="#contact" class="block w-full py-3 text-center border border-white/20 text-white hover:border-cyber-cyan hover:text-cyber-cyan transition-colors font-tech text-sm">SELECT PLAN</a>
+                    </div>
+                </div>
+
+                <!-- L4 (Featured) -->
+                <div class="relative transform md:-translate-y-4">
+                    <div class="absolute -inset-[1px] bg-gradient-to-b from-cyber-cyan to-blue-600 opacity-50 blur-sm"></div>
+                    <div class="bg-[#0b1121] h-full p-8 clip-tech-sm relative z-10">
+                        <div class="absolute top-0 right-0 p-2 bg-cyber-cyan text-black text-[10px] font-bold">RECOMMENDED</div>
+                        <div class="text-cyber-cyan font-tech text-sm mb-4">PLAN_PRO // 中级</div>
+                        <div class="flex items-baseline mb-6">
+                            <span class="text-white text-5xl font-data font-bold neon-text">¥3,980</span>
+                        </div>
+                        <ul class="space-y-4 text-slate-300 text-sm mb-8 border-t border-white/10 pt-6">
+                            <li class="flex justify-between"><span>课时</span> <span class="text-cyber-cyan">56 HRS</span></li>
+                            <li class="flex justify-between"><span>模拟账号</span> <span class="text-cyber-cyan">高级权限</span></li>
+                            <li class="flex justify-between"><span>内容</span> <span class="text-white">质检/运维/异常处理</span></li>
+                            <li class="flex justify-between"><span>补贴额度</span> <span class="text-white">最高 ¥3500</span></li>
+                        </ul>
+                        <a href="#contact" class="block w-full py-4 text-center bg-cyber-cyan text-black font-bold hover:bg-white transition-colors font-tech text-sm clip-tech-sm">
+                            SECURE SPOT
+                        </a>
+                    </div>
+                </div>
+
+                <!-- L3 -->
+                <div class="gradient-border p-[1px] clip-tech-sm">
+                    <div class="bg-cyber-card h-full p-8 clip-tech-sm relative">
+                        <div class="text-cyber-purple font-tech text-sm mb-4">PLAN_EXPERT // 高级</div>
+                        <div class="flex items-baseline mb-6">
+                            <span class="text-cyber-purple text-4xl font-data font-bold">¥6,800</span>
+                        </div>
+                        <ul class="space-y-4 text-slate-400 text-sm mb-8 border-t border-white/5 pt-6">
+                            <li class="flex justify-between"><span>课时</span> <span class="text-white">72 HRS</span></li>
+                            <li class="flex justify-between"><span>授课</span> <span class="text-white">专家面授</span></li>
+                            <li class="flex justify-between"><span>内容</span> <span class="text-white">模型调优/架构设计</span></li>
+                        </ul>
+                        <a href="#contact" class="block w-full py-3 text-center border border-white/20 text-white hover:border-cyber-purple hover:text-cyber-purple transition-colors font-tech text-sm">SELECT PLAN</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- L2/L1 Banner -->
+            <div class="mt-12 relative overflow-hidden clip-tech border border-white/10 group">
+                <div class="absolute inset-0 bg-gradient-to-r from-cyber-purple/20 to-transparent opacity-50 group-hover:opacity-80 transition-opacity"></div>
+                <div class="relative p-8 md:p-12 flex flex-col md:flex-row items-center justify-between">
+                    <div>
+                        <h3 class="text-2xl font-bold text-white mb-2 flex items-center">
+                            <i class="fa-solid fa-crown text-cyber-purple mr-3"></i>
+                            技师 / 高级技师研修班 <span class="text-xs bg-cyber-purple text-white px-2 py-1 ml-3 rounded-sm">ELITE ONLY</span>
+                        </h3>
+                        <p class="text-slate-400 max-w-xl">针对L2/L1的高端定制课程，包含1对1论文指导与综合评审模拟。仅限资深从业者申请。</p>
+                    </div>
+                    <div class="mt-6 md:mt-0 flex items-center gap-6">
+                        <div class="text-right hidden md:block">
+                            <div class="text-xs text-slate-500">STARTING FROM</div>
+                            <div class="text-2xl font-data text-cyber-purple">¥9,800</div>
+                        </div>
+                        <a href="#contact" class="px-8 py-3 border border-cyber-purple text-cyber-purple hover:bg-cyber-purple hover:text-white transition-all font-bold">
+                            APPLY NOW
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 真题库 (Terminal Style) -->
+    <section id="exams" class="py-24 bg-[#050b14]">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="font-tech text-3xl text-white mb-2">EXAM ARCHIVE</h2>
+                <p class="text-slate-400">真题数据库</p>
+            </div>
+
+            <div class="border border-white/10 bg-[#0f172a] clip-tech-sm overflow-hidden">
+                <!-- Terminal Header -->
+                <div class="bg-white/5 px-4 py-2 flex items-center gap-2 border-b border-white/5">
+                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    <div class="ml-auto text-xs font-mono text-slate-500">root@ai-training:~</div>
+                </div>
+
+                <!-- Content -->
+                <div class="p-6 md:p-10 font-mono text-sm">
+                    <div class="flex gap-4 mb-8 border-b border-white/10">
+                        <button onclick="switchTab('theory')" id="tab-theory" class="pb-2 border-b-2 border-cyber-cyan text-cyber-cyan">./theory_questions.txt</button>
+                        <button onclick="switchTab('practical')" id="tab-practical" class="pb-2 border-b-2 border-transparent text-slate-500 hover:text-slate-300 transition">./practical_tasks.exe</button>
+                    </div>
+
+                    <div id="content-theory" class="space-y-8">
+                        <div class="group">
+                            <div class="text-slate-300 mb-2">[Q01] 在监督学习中，训练数据必须包含什么？</div>
+                            <div class="pl-4 border-l-2 border-cyber-cyan/20">
+                                <div class="text-slate-500 mb-2">A. 噪声 &nbsp; B. 标签 &nbsp; C. 聚类 &nbsp; D. 异常值</div>
+                                <button onclick="toggleAnswer(this)" class="text-xs text-cyber-cyan hover:underline cursor-pointer">> show_answer</button>
+                                <div class="hidden mt-2 p-3 bg-white/5 text-green-400 border border-white/10">
+                                    Correct Answer: B (Labels)<br>
+                                    System Log: 监督学习依赖于输入数据与对应标签的映射关系。
+                                </div>
+                            </div>
+                        </div>
+                        <div class="group">
+                            <div class="text-slate-300 mb-2">[Q02] 语音标注任务中，“有效语音”的定义？</div>
+                             <div class="pl-4 border-l-2 border-cyber-cyan/20">
+                                <button onclick="toggleAnswer(this)" class="text-xs text-cyber-cyan hover:underline cursor-pointer">> show_answer</button>
+                                <div class="hidden mt-2 p-3 bg-white/5 text-green-400 border border-white/10">
+                                    Analysis: 只有包含清晰人类语义的片段才视为有效语音，纯噪音声段需截断。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="content-practical" class="space-y-8 hidden">
+                        <div class="group">
+                            <div class="text-slate-300 mb-2">Task: 图像语义分割 - "行人"</div>
+                            <div class="pl-4 border-l-2 border-cyber-purple/20">
+                                <div class="text-slate-500 mb-2">System Prompt: 标注图中所有可见行人，误差 < 2px。</div>
+                                <button onclick="toggleAnswer(this)" class="text-xs text-cyber-purple hover:underline cursor-pointer">> execute_solution</button>
+                                <div class="hidden mt-2 p-3 bg-white/5 text-green-400 border border-white/10">
+                                    1. Select Tool: Polygon<br>
+                                    2. Edge Detection: Tight fit<br>
+                                    3. Occlusion: Only annotate visible parts
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 新闻 (Grid Layout) -->
+    <section id="news" class="py-24 relative">
+         <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+                <div>
+                    <h2 class="font-tech text-3xl text-white mb-2">LATEST INTEL</h2>
+                    <p class="text-slate-400">行业资讯</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <article class="group bg-[#0f172a] border border-white/5 hover:border-cyber-cyan/50 transition-colors overflow-hidden">
+                    <div class="h-48 overflow-hidden relative">
+                        <div class="absolute top-2 left-2 bg-red-600 text-white text-[10px] font-bold px-2 py-1 z-10">HOT</div>
+                        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition duration-700 mix-blend-luminosity group-hover:mix-blend-normal">
+                    </div>
+                    <div class="p-6">
+                        <div class="text-cyber-cyan text-xs font-mono mb-2">2024.05.15 // POLICY</div>
+                        <h3 class="text-white font-bold text-lg mb-3 group-hover:text-cyber-cyan transition">纳入上海市紧缺急需人才目录</h3>
+                        <p class="text-slate-400 text-sm line-clamp-2">持证者可享受高级别技能提升补贴，部分区县人才引进重点加分项目。</p>
+                    </div>
+                </article>
+
+                <article class="group bg-[#0f172a] border border-white/5 hover:border-cyber-cyan/50 transition-colors overflow-hidden">
+                    <div class="h-48 overflow-hidden relative">
+                         <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition duration-700 mix-blend-luminosity group-hover:mix-blend-normal">
+                    </div>
+                    <div class="p-6">
+                        <div class="text-cyber-cyan text-xs font-mono mb-2">2024.06.01 // DATA</div>
+                        <h3 class="text-white font-bold text-lg mb-3 group-hover:text-cyber-cyan transition">浦东新区发证量领跑全市</h3>
+                        <p class="text-slate-400 text-sm line-clamp-2">张江人工智能岛企业需求激增，Q2季度相关岗位薪资涨幅达15%。</p>
+                    </div>
+                </article>
+
+                <article class="bg-gradient-to-br from-white/5 to-transparent border border-white/5 p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-white font-bold text-lg mb-6 flex items-center"><i class="fa-solid fa-link text-cyber-cyan mr-2"></i> 官方通道</h3>
+                        <ul class="space-y-4">
+                            <li><a href="#" class="text-slate-400 hover:text-cyber-cyan text-sm flex justify-between border-b border-white/5 pb-2"><span>上海人社局官网</span> <i class="fa-solid fa-arrow-right text-xs"></i></a></li>
+                            <li><a href="#" class="text-slate-400 hover:text-cyber-cyan text-sm flex justify-between border-b border-white/5 pb-2"><span>职业技能鉴定中心</span> <i class="fa-solid fa-arrow-right text-xs"></i></a></li>
+                            <li><a href="#" class="text-slate-400 hover:text-cyber-cyan text-sm flex justify-between border-b border-white/5 pb-2"><span>补贴申请入口</span> <i class="fa-solid fa-arrow-right text-xs"></i></a></li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们 (Updated & Cyber Style) -->
+    <section id="contact" class="py-24 bg-white/5 relative">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="bg-[#0b1121] border border-white/10 flex flex-col md:flex-row clip-tech shadow-2xl">
+                <!-- Form -->
+                <div class="p-10 md:w-3/5">
+                    <h2 class="font-tech text-3xl text-white mb-6">JOIN THE FUTURE</h2>
+                    <p class="text-slate-400 mb-8">提交报名意向，我们的教务老师将在15分钟内响应。</p>
+                    <form class="space-y-6">
+                        <div class="relative group">
+                            <input type="text" required class="w-full bg-transparent border-b border-slate-700 py-3 text-white focus:border-cyber-cyan focus:outline-none transition-colors peer">
+                            <label class="absolute left-0 top-3 text-slate-500 transition-all peer-focus:-top-5 peer-focus:text-xs peer-focus:text-cyber-cyan peer-valid:-top-5 peer-valid:text-xs peer-valid:text-cyber-cyan">FULL NAME // 姓名</label>
+                        </div>
+                        <div class="relative group">
+                            <input type="tel" required class="w-full bg-transparent border-b border-slate-700 py-3 text-white focus:border-cyber-cyan focus:outline-none transition-colors peer">
+                            <label class="absolute left-0 top-3 text-slate-500 transition-all peer-focus:-top-5 peer-focus:text-xs peer-focus:text-cyber-cyan peer-valid:-top-5 peer-valid:text-xs peer-valid:text-cyber-cyan">PHONE // 手机</label>
+                        </div>
+                        <div class="relative group">
+                            <select class="w-full bg-transparent border-b border-slate-700 py-3 text-white focus:border-cyber-cyan focus:outline-none transition-colors appearance-none">
+                                <option class="bg-[#0b1121]">四级/中级工 (热门)</option>
+                                <option class="bg-[#0b1121]">五级/初级工</option>
+                                <option class="bg-[#0b1121]">三级/高级工</option>
+                            </select>
+                            <label class="absolute left-0 -top-5 text-xs text-cyber-cyan">TARGET LEVEL // 意向等级</label>
+                            <i class="fa-solid fa-caret-down absolute right-0 top-4 text-slate-500"></i>
+                        </div>
+                        <button class="w-full py-4 bg-cyber-blue hover:bg-blue-600 text-white font-bold tracking-widest transition-all mt-4 clip-tech-sm">
+                            TRANSMIT DATA
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Contact Info (Blue Panel) -->
+                <div class="p-10 md:w-2/5 bg-gradient-to-br from-blue-900 to-[#0b1121] text-white relative overflow-hidden flex flex-col justify-center">
+                    <div class="absolute inset-0 bg-cyber-grid opacity-20"></div>
+                    
+                    <h3 class="font-tech text-2xl mb-8 relative z-10">CONTACT NODE</h3>
+                    
+                    <div class="space-y-8 relative z-10">
+                        <div class="flex items-start group">
+                            <div class="w-10 h-10 rounded bg-white/10 flex items-center justify-center text-cyber-cyan mr-4 group-hover:bg-cyber-cyan group-hover:text-black transition-colors">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-blue-300 mb-1 font-mono">DIRECT LINE</div>
+                                <div class="text-xl font-bold font-data tracking-wider">138 1718 8795</div>
+                                <div class="text-sm text-white/80 mt-1">顾老师 (Program Director)</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start group">
+                            <div class="w-10 h-10 rounded bg-white/10 flex items-center justify-center text-cyber-cyan mr-4 group-hover:bg-cyber-cyan group-hover:text-black transition-colors">
+                                <i class="fa-brands fa-weixin"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-blue-300 mb-1 font-mono">WECHAT</div>
+                                <div class="text-lg">AI_Training_SH</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start group">
+                            <div class="w-10 h-10 rounded bg-white/10 flex items-center justify-center text-cyber-cyan mr-4 group-hover:bg-cyber-cyan group-hover:text-black transition-colors">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-blue-300 mb-1 font-mono">BASE</div>
+                                <div class="text-sm leading-relaxed text-white/80">上海市徐汇区宜山路 xxx 号<br>科技大楼 A 座 15 层</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black text-slate-600 py-8 text-center border-t border-white/5 font-mono text-xs">
+        <p>&copy; 2025 SHANGHAI AI TRAINING CENTER. ALL SYSTEMS OPERATIONAL.</p>
+    </footer>
+
+    <script>
+        // 模拟答案切换
+        function toggleAnswer(btn) {
+            const answerBox = btn.nextElementSibling;
+            if (answerBox.classList.contains('hidden')) {
+                answerBox.classList.remove('hidden');
+                answerBox.classList.add('animate-fade-in');
+                btn.innerText = '> hide_output';
+            } else {
+                answerBox.classList.add('hidden');
+                btn.innerText = '> execute_solution';
+            }
+        }
+
+        // 题库 Tab 切换
+        function switchTab(tab) {
+            const contentTheory = document.getElementById('content-theory');
+            const contentPractical = document.getElementById('content-practical');
+            const tabTheory = document.getElementById('tab-theory');
+            const tabPractical = document.getElementById('tab-practical');
+
+            if (tab === 'theory') {
+                contentTheory.classList.remove('hidden');
+                contentPractical.classList.add('hidden');
+                
+                tabTheory.classList.add('text-cyber-cyan', 'border-cyber-cyan');
+                tabTheory.classList.remove('text-slate-500', 'border-transparent');
+                
+                tabPractical.classList.remove('text-cyber-cyan', 'border-cyber-cyan');
+                tabPractical.classList.add('text-slate-500', 'border-transparent');
+            } else {
+                contentTheory.classList.add('hidden');
+                contentPractical.classList.remove('hidden');
+
+                tabPractical.classList.add('text-cyber-purple', 'border-cyber-purple');
+                tabPractical.classList.remove('text-slate-500', 'border-transparent');
+                
+                tabTheory.classList.remove('text-cyber-cyan', 'border-cyber-cyan');
+                tabTheory.classList.add('text-slate-500', 'border-transparent');
+            }
+        }
+
+        // 资格自测逻辑 (保持原逻辑，仅更新文案)
+        function checkQualification() {
+            const education = document.getElementById('education').value;
+            const experience = parseInt(document.getElementById('experience').value);
+            const hasCert = document.getElementById('hasCert').value;
+            const age = parseInt(document.getElementById('age').value);
+            const resultArea = document.getElementById('resultArea');
+            const resultText = document.getElementById('resultText');
+
+            let result = "System Warning: Please consult human operator.";
+
+            if (!age || age < 16) {
+                result = "ERROR: Age Requirement Not Met (Min: 16).";
+            } else {
+                if (hasCert === 'L3') {
+                     result = "MATCH FOUND: Eligible for [Level 2/1] Elite Program. Please contact Director Gu.";
+                } else if (hasCert === 'L4' && experience >= 4) {
+                    result = "MATCH FOUND: Eligible for [Level 3] Advanced Certification.";
+                } else if (education === 'college_related' && experience >= 0) {
+                     result = "MATCH FOUND: Eligible for [Level 4] Intermediate Certification (Fast Track).";
+                } else if (experience >= 5) {
+                    result = "MATCH FOUND: Eligible for [Level 4] Intermediate Certification (Experience Track).";
+                } else if (hasCert === 'L5' && experience >= 3) {
+                    result = "MATCH FOUND: Eligible for [Level 4] Promotion.";
+                } else {
+                    result = "RECOMMENDATION: Start with [Level 5] Junior Certification.";
+                }
+            }
+
+            resultText.innerText = result;
+            resultArea.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
